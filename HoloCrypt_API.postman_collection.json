@@ -1,0 +1,248 @@
+{
+  "info": {
+    "name": "HoloCrypt API",
+    "description": "Multi-Layer Encryption REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "health"]
+        },
+        "description": "Check API health status"
+      }
+    },
+    {
+      "name": "Encrypt Message - Caesar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hello World! This is a secret message.\",\n  \"cipher_type\": \"caesar\",\n  \"cipher_params\": {\"shift\": 5}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/encrypt",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "encrypt"]
+        },
+        "description": "Encrypt message using Caesar cipher"
+      }
+    },
+    {
+      "name": "Encrypt Message - Vigenere",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hello World\",\n  \"cipher_type\": \"vigenere\",\n  \"cipher_params\": {\"keyword\": \"SECRET\"}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/encrypt",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "encrypt"]
+        }
+      }
+    },
+    {
+      "name": "Decrypt Message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"encrypted_text\": \"Mjqqt Btwqi! Ymx nx f xjhwjy rjxxflj.\",\n  \"cipher_type\": \"caesar\",\n  \"cipher_params\": {\"shift\": 5}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/decrypt",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "decrypt"]
+        }
+      }
+    },
+    {
+      "name": "Validate and Decrypt - Correct Cipher",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"encrypted_text\": \"Mjqqt Btwqi\",\n  \"provided_cipher\": \"caesar\",\n  \"provided_params\": {\"shift\": 5},\n  \"actual_cipher\": \"caesar\",\n  \"actual_params\": {\"shift\": 5}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/validate-decrypt",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "validate-decrypt"]
+        }
+      }
+    },
+    {
+      "name": "Validate and Decrypt - Wrong Cipher",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"encrypted_text\": \"Mjqqt Btwqi\",\n  \"provided_cipher\": \"caesar\",\n  \"provided_params\": {\"shift\": 3},\n  \"actual_cipher\": \"caesar\",\n  \"actual_params\": {\"shift\": 5}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/validate-decrypt",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "validate-decrypt"]
+        },
+        "description": "Shows puzzled output when wrong cipher is used"
+      }
+    },
+    {
+      "name": "Send Encrypted Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"This is a secret message!\",\n  \"receiver_email\": \"punithns26@gmail.com\",\n  \"sender_name\": \"Alice\",\n  \"cipher_type\": \"caesar\",\n  \"cipher_params\": {\"shift\": 5},\n  \"pdf_password\": \"secret123\",\n  \"receiver_phone\": \"+919380758426\",\n  \"password_hint\": \"Your PDF password is: secret123\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/send-encrypted-email",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "send-encrypted-email"]
+        }
+      }
+    },
+    {
+      "name": "Generate QR Code",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"encrypted_text\": \"Mjqqt Btwqi\",\n  \"cipher_type\": \"caesar\",\n  \"cipher_params\": {\"shift\": 5}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/generate-qr",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "generate-qr"]
+        },
+        "description": "Returns PNG image of QR code"
+      }
+    },
+    {
+      "name": "Send SMS",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"receiver_phone\": \"+919380758426\",\n  \"password_hint\": \"Your PDF password is: secret123\",\n  \"sender_name\": \"Alice\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/send-sms",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "send-sms"]
+        }
+      }
+    },
+    {
+      "name": "Get Cipher Clue",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cipher_type\": \"caesar\",\n  \"cipher_params\": {\"shift\": 5}\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/v1/cipher-clue",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "cipher-clue"]
+        }
+      }
+    },
+    {
+      "name": "List All Ciphers",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/v1/ciphers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "v1", "ciphers"]
+        }
+      }
+    }
+  ]
+}
