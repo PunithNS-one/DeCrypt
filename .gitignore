@@ -77,3 +77,4 @@ dmypy.json
 *.jpeg
 !static/*.png
 !static/*.jpg
+.vercel
