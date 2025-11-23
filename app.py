@@ -26,7 +26,15 @@ load_dotenv()
 
 # Initialize Flask app
 app = Flask(__name__)
-CORS(app)  # Enable CORS for API access
+
+# Configure CORS - Allow requests from frontend domains
+cors_origins = [
+    "http://localhost:3000",  # Local development
+    "http://localhost:5173",  # Vite dev server
+    "https://hahaha-k0ixw5kqw-punithsuresh679-1405s-projects.vercel.app",  # Vercel deployment
+    os.getenv('FRONTEND_URL', '*')  # Production frontend URL from env
+]
+CORS(app, resources={r"/api/*": {"origins": cors_origins}})
 
 # Configuration
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'holocrypt-secret-key-change-in-production')
